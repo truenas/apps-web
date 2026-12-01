@@ -149,3 +149,12 @@ filebrowser_community:
     icon: ""
     description: "Description and resources for the TrueNAS community application called File Browser."
     reason: "Removed from catalog"
+
+home-assistant_stable:
+  train: stable
+  title: "Home Assistant"
+  removal_detected_date: "2026-12-01"
+  last_known_metadata:
+    icon: ""
+    description: "Description and resources for the TrueNAS Stable application called Home Assistant."
+    reason: "Removed from catalog"
