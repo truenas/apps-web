@@ -221,4 +221,10 @@
   transition: opacity 0.2s ease;
 }
 
+/* Hints (e.g. app risks) inside the centered cards read left-aligned */
+.section-box .gdoc-hint,
+.section-box .gdoc-hint p {
+  text-align: left !important;
+}
+
 /* End Apps-Web Specific Overrides */
