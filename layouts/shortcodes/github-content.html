@@ -51,7 +51,7 @@
         <!-- $appTitle didn't start with the expected brand string; fall back to the brand name alone rather than guessing -->
         {{ $appTitleDisplay = printf "%s&trade;" $trademarkBrand }}
       {{ else }}
-        {{ $appTitleDisplay = printf "%s&trade;%s" $trademarkBrand $appTitleSuffix }}
+        {{ $appTitleDisplay = printf "%s&trade;%s" $trademarkBrand (replaceRE `™|&trade;|&amp;trade;|&#8482;` "" $appTitleSuffix) }}
       {{ end }}
     {{ end }}
     {{ $minScaleVersion := $versionData.app_metadata.annotations.min_scale_version | default "" }}
@@ -194,6 +194,18 @@
           <p class="app-descr">
             {{ $appDescription }}
           </p>
+          <!-- Risks Section: the UI's warning block from the README HTML, else the risk labels -->
+          {{ $risks := $versionData.app_metadata.risks | default slice }}
+          {{ $readmeHTML := $versionData.readme | default "" }}
+          {{ $riskMatches := findRE `(?s)<!-- x-readme:warnings:start -->.*?<!-- x-readme:warnings:end -->` $readmeHTML 1 }}
+          {{ if $riskMatches }}
+          {{ partial "app-risk-hint.html" (dict "html" (index $riskMatches 0 | replaceRE `<!-- x-readme:warnings:(start|end) -->` "")) }}
+          {{ else if gt (len $risks) 0 }}
+          {{ warnf "Risks in app_metadata but no x-readme warnings block for %s in %s" $name $localFilePath }}
+          {{ $labels := slice }}
+          {{ range $risks }}{{ $labels = $labels | append (printf "<p>• %s</p>" (.label | htmlEscape)) }}{{ end }}
+          {{ partial "app-risk-hint.html" (dict "html" (printf "<p><strong>!!! WARNING !!!</strong></p>%s" (delimit $labels ""))) }}
+          {{ end }}
           <!-- Context Section -->
           {{ if $versionData.app_metadata.run_as_context }}
           <b>Run as Context</b>
