@@ -65,7 +65,7 @@
           {{ if eq $appTitleSuffix $appTitle }}
             {{ $appTitle = printf "%s&trade;" $trademarkBrand | safeHTML }}
           {{ else }}
-            {{ $appTitle = printf "%s&trade;%s" $trademarkBrand $appTitleSuffix | safeHTML }}
+            {{ $appTitle = printf "%s&trade;%s" $trademarkBrand (replaceRE `™|&trade;|&amp;trade;|&#8482;` "" $appTitleSuffix) | safeHTML }}
           {{ end }}
         {{ end }}
         {{ break }}
@@ -126,7 +126,7 @@
             {{ if eq $appTitleSuffix $appTitle }}
               {{ $appTitle = printf "%s&trade;" $trademarkBrand | safeHTML }}
             {{ else }}
-              {{ $appTitle = printf "%s&trade;%s" $trademarkBrand $appTitleSuffix | safeHTML }}
+              {{ $appTitle = printf "%s&trade;%s" $trademarkBrand (replaceRE `™|&trade;|&amp;trade;|&#8482;` "" $appTitleSuffix) | safeHTML }}
             {{ end }}
           {{ end }}
           {{ break }}
