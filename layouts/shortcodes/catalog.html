@@ -97,7 +97,7 @@
             {{- if eq $appTitleSuffix $appTitle }}
               {{- $appTitleDisplay = printf "%s&trade;" $trademarkBrand }}
             {{- else }}
-              {{- $appTitleDisplay = printf "%s&trade;%s" $trademarkBrand $appTitleSuffix }}
+              {{- $appTitleDisplay = printf "%s&trade;%s" $trademarkBrand (replaceRE `™|&trade;|&amp;trade;|&#8482;` "" $appTitleSuffix) }}
             {{- end }}
           {{- end }}
           {{- $appDescription = index $data "app_metadata" "description" | default $appDescription }}

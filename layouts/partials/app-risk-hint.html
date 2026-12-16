@@ -1,0 +1,18 @@
+{{- /* Renders app risks with the theme's hint (admonition) markup.
+       Context: dict "html" <string of HTML> */ -}}
+{{- $html := .html -}}
+{{- $allowed := slice "note" "tip" "important" "warning" "caution" "danger" "ok" "info" -}}
+{{- $type := "warning" -}}
+{{- /* The block opens with a "!!! WORD !!!" heading; WORD picks the hint type, unknown words use warning */ -}}
+{{- $headingRE := `<p><strong>\s*!+\s*([A-Za-z]+)\s*!+\s*</strong></p>` -}}
+{{- with findRESubmatch $headingRE $html 1 -}}
+  {{- $candidate := index (index . 0) 1 | lower -}}
+  {{- if in $allowed $candidate -}}{{- $type = $candidate -}}{{- end -}}
+{{- end -}}
+{{- $html = replaceRE $headingRE "" $html 1 -}}
+<blockquote class="gdoc-hint {{ $type }}">
+  <div class="gdoc-hint__title flex align-center">
+    <i class="fa {{ $type }}" title="{{ $type | title }}"></i>
+  </div>
+  <div class="gdoc-hint__text">{{ $html | safeHTML }}</div>
+</blockquote>
