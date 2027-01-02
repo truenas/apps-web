@@ -158,3 +158,12 @@ home-assistant_stable:
     icon: ""
     description: "Description and resources for the TrueNAS Stable application called Home Assistant."
     reason: "Removed from catalog"
+
+ix-remote-assist_enterprise:
+  train: enterprise
+  title: "Remote Assist"
+  removal_detected_date: "2027-01-02"
+  last_known_metadata:
+    icon: ""
+    description: "Description and resources for the TrueNAS Enterprise application called Remote Assist."
+    reason: "Removed from catalog"
